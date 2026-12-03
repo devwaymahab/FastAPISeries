@@ -291,3 +291,16 @@ department_filter=DepartmentFilter()
 @app.get("/filter-by-dept")
 def filter_by_dept(result=Depends(department_filter)):
     return result
+
+
+
+
+# What are Dependency Overrides?
+
+# Dependency Override means replacing an existing dependency with a different dependency without modifying the original endpoint.
+
+
+
+@app.get("/profile")
+def get_profile(user=Depends(get_current_user)):
+    return user
