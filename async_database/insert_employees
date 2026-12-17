@@ -1,0 +1,12 @@
+INSERT INTO employees (id, name, department, salary)
+VALUES
+(101, 'Ravi', 'IT', 60000),
+(102, 'Sita', 'HR', 50000),
+(103, 'Kiran', 'IT', 70000),
+(104, 'Priya', 'Finance', 55000),
+(105, 'Arjun', 'IT', 65000),
+(106, 'Lakshmi', 'HR', 48000),
+(107, 'Rahul', 'Finance', 75000),
+(108, 'Anjali', 'IT', 58000),
+(109, 'Vijay', 'Sales', 52000),
+(110, 'Meena', 'Sales', 50000);

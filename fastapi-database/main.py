@@ -5,8 +5,12 @@ from sqlalchemy.orm import Session
 from schemas import EmployeeCreate, EmployeeUpdate, EmployeePatch
 from sqlalchemy import select, or_
 from models import Employee
+from relationships import router 
+
 
 app = FastAPI()
+
+app.include_router(router,prefix="/api")
 
 Base.metadata.create_all(bind=engine)
 
@@ -26,12 +30,7 @@ def get_employees(db:Session = Depends(get_db)):
     
 @app.post("/employees")
 def create_employee(employee_data:EmployeeCreate,db:Session = Depends(get_db)):
-    employee = Employee(
-        id=employee_data.id,
-        name=employee_data.name,
-        department = employee_data.department,
-        salary=employee_data.salary
-    )
+    employee = Employee(**employee_data.model_dump())
     db.add(employee)
     db.commit()
     
@@ -83,7 +82,7 @@ def update_employee(employee_id:int,employee_data:EmployeeUpdate,db: Session=Dep
             detail="Employee Not Found"
         )
     employee.name = employee_data.name
-    employee.department = employee_data.department
+    employee.department_id = employee_data.department_id
     employee.salary = employee_data.salary
     
     db.commit()
